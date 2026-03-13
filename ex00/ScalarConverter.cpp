@@ -6,7 +6,7 @@
 /*   By: rnovotny <rnovotny@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 21:09:37 by rnovotny          #+#    #+#             */
-/*   Updated: 2026/03/02 21:48:03 by rnovotny         ###   ########.fr       */
+/*   Updated: 2026/03/13 15:00:05 by rnovotny         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,12 @@ ScalarConverter::~ScalarConverter() {}
 
 static bool isChar(const std::string &literal)
 {
-	return (literal.length() == 3 && literal[0] == '\'' && literal[2] == '\'');
+	return literal.length() == 1 && !std::isdigit(literal[0]);
+}
+
+static bool isQuotedChar(const std::string &literal)
+{
+	return literal.length() == 3 && literal[0] == '\'' && literal[2] == '\'';
 }
 
 static bool isInt(const std::string &literal)
@@ -32,7 +37,7 @@ static bool isInt(const std::string &literal)
 	if (literal.empty())
 		return false;
 	
-	size_t i = 0;
+	std::size_t i = 0;
 	if (literal[i] == '+' || literal[i] == '-')
 		i++;
 	
@@ -41,7 +46,7 @@ static bool isInt(const std::string &literal)
 	
 	while (i < literal.length())
 	{
-		if (!isdigit(literal[i]))
+		if (!std::isdigit(literal[i]))
 			return false;
 		i++;
 	}
@@ -57,7 +62,7 @@ static bool isFloat(const std::string &literal)
 		return false;
 	
 	std::string num = literal.substr(0, literal.length() - 1);
-	size_t i = 0;
+	std::size_t i = 0;
 	bool hasDot = false;
 	
 	if (num[i] == '+' || num[i] == '-')
@@ -74,7 +79,7 @@ static bool isFloat(const std::string &literal)
 				return false;
 			hasDot = true;
 		}
-		else if (!isdigit(num[i]))
+		else if (!std::isdigit(num[i]))
 			return false;
 		i++;
 	}
@@ -106,7 +111,7 @@ static bool isDouble(const std::string &literal)
 				return false;
 			hasDot = true;
 		}
-		else if (!isdigit(literal[i]))
+		else if (!std::isdigit(literal[i]))
 			return false;
 		i++;
 	}
@@ -182,11 +187,15 @@ void ScalarConverter::convert(const std::string &literal)
 	
 	if (isChar(literal))
 	{
+		value = static_cast<double>(literal[0]);
+	}	
+	else if (isQuotedChar(literal))
+	{
 		value = static_cast<double>(literal[1]);
 	}
 	else if (isInt(literal))
 	{
-		value = static_cast<double>(atoi(literal.c_str()));
+		value = static_cast<double>(std::atoi(literal.c_str()));
 	}
 	else if (isFloat(literal))
 	{
@@ -197,7 +206,7 @@ void ScalarConverter::convert(const std::string &literal)
 		else if (literal == "-inff")
 			value = -std::numeric_limits<double>::infinity();
 		else
-			value = static_cast<double>(atof(literal.c_str()));
+			value = static_cast<double>(std::atof(literal.c_str()));
 	}
 	else if (isDouble(literal))
 	{
@@ -208,7 +217,7 @@ void ScalarConverter::convert(const std::string &literal)
 		else if (literal == "-inf")
 			value = -std::numeric_limits<double>::infinity();
 		else
-			value = atof(literal.c_str());
+			value = std::atof(literal.c_str());
 	}
 	else
 	{
