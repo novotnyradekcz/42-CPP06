@@ -6,7 +6,7 @@
 /*   By: rnovotny <rnovotny@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 21:10:17 by rnovotny          #+#    #+#             */
-/*   Updated: 2026/03/02 21:48:03 by rnovotny         ###   ########.fr       */
+/*   Updated: 2026/03/13 15:14:38 by rnovotny         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 
 class C : public Base
 {
-	
 };
 
 #endif

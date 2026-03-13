@@ -6,7 +6,7 @@
 /*   By: rnovotny <rnovotny@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 21:13:26 by rnovotny          #+#    #+#             */
-/*   Updated: 2026/03/02 21:48:03 by rnovotny         ###   ########.fr       */
+/*   Updated: 2026/03/13 15:22:04 by rnovotny         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 
 Base * generate(void)
 {
-	int random = rand() % 3;
+	int random = std::rand() % 3;
 	
 	switch (random)
 	{
@@ -79,12 +79,9 @@ void identify(Base& p)
 	std::cout << "Unknown type" << std::endl;
 }
 
-int main(int argc, char *argv[])
+int main(void)
 {
-	(void)argc;
-	(void)argv;
-	
-	srand(time(NULL));
+	std::srand(std::time(NULL));
 	
 	std::cout << "=== Test 1: Generate and identify with pointer ===" << std::endl;
 	Base* ptr1 = generate();
