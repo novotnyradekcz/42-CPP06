@@ -6,7 +6,7 @@
 /*   By: rnovotny <rnovotny@student.42prague.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 21:09:37 by rnovotny          #+#    #+#             */
-/*   Updated: 2026/03/13 15:00:05 by rnovotny         ###   ########.fr       */
+/*   Updated: 2026/03/13 16:40:46 by rnovotny         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,7 +137,7 @@ static void printInt(double value)
 	std::cout << "int: ";
 	if (std::isnan(value) || std::isinf(value))
 		std::cout << "impossible";
-	else if (value < INT_MIN || value > INT_MAX)
+	else if (value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max())
 		std::cout << "impossible";
 	else
 		std::cout << static_cast<int>(value);
@@ -159,7 +159,15 @@ static void printFloat(double value)
 	else
 	{
 		float f = static_cast<float>(value);
-		std::cout << std::fixed << std::setprecision(1) << f << "f";
+		
+		if (std::abs(f) >= 1e6 || (std::abs(f) < 1 && f != 0))
+		{
+			std::cout << std::scientific << std::setprecision(6) << f << "f";
+		}
+		else
+		{
+			std::cout << std::fixed << std::setprecision(1) << f << "f";
+		}
 	}
 	std::cout << std::endl;
 }
@@ -177,7 +185,16 @@ static void printDouble(double value)
 			std::cout << "-inf";
 	}
 	else
-		std::cout << std::fixed << std::setprecision(1) << value;
+	{
+		if (std::abs(value) >= 1e15 || (std::abs(value) < 1 && value != 0))
+		{
+			std::cout << std::scientific << std::setprecision(15) << value;
+		}
+		else
+		{
+			std::cout << std::fixed << std::setprecision(1) << value;
+		}
+	}
 	std::cout << std::endl;
 }
 
@@ -195,7 +212,7 @@ void ScalarConverter::convert(const std::string &literal)
 	}
 	else if (isInt(literal))
 	{
-		value = static_cast<double>(std::atoi(literal.c_str()));
+		value = static_cast<double>(std::atof(literal.c_str()));
 	}
 	else if (isFloat(literal))
 	{
